@@ -1,4 +1,4 @@
-# agente-asistente
+# zelic-memoria-asistente
 
 Dos skills para convertir un agente de código en un asistente que recuerda y que actúa.
 
@@ -12,6 +12,24 @@ Nacieron de un problema concreto: cada sesión nueva empezaba desde cero, y el a
 | **`asistente`** | Abrir aplicaciones nativas, interactuar con ellas, verificar con capturas y exponer el agente al celular. | Windows (PowerShell + UI Automation) |
 
 Se mantienen separadas a propósito. Alguien que quiere memoria no necesita automatización de Windows, y alguien que quiere controlar apps no necesita un protocolo de memoria. Una skill, un trabajo.
+
+## Origen: Zelic
+
+El protocolo de memoria no salió de una idea bonita. Sale de **Zelic**, un proyecto personal de asistente con arquitectura de memoria propia que ya lleva meses en desarrollo.
+
+Zelic guarda cuatro almacenes separados en SQLite — `hechos`, `relaciones`, `perfil`, `recuerdos` — y una bitácora de cada cambio. Su pipeline es de cinco etapas: *interpretar → relacionar → consolidar → reevaluar → utilizar*. Y la decisión de qué merece recordarse la toma su capa de conciencia, no el módulo de almacenamiento.
+
+De ahí se portaron las reglas, no el código:
+
+| Portado | No portado |
+|---|---|
+| Evidencia obligatoria en cada inferencia | SQLite y el pipeline de cinco etapas |
+| Estados `semilla` / `afianzado` con refuerzo | La conciencia que decide en tiempo real |
+| Retiro de fósiles por antigüedad | Embeddings y búsqueda vectorial |
+| Identidad protegida contra menciones incidentales | Sincronización con Supabase |
+| Recuperación acotada por topes | Interfaz y voz |
+
+La versión de este repo es deliberadamente más simple: archivos Markdown y una convención escrita. Funciona en cualquier harness porque no depende de Zelic para nada.
 
 ## Instalación
 
@@ -42,8 +60,6 @@ Cinco reglas que hacen la diferencia:
 3. **Retiro de fósiles.** Una semilla que nadie vuelve a observar en 45 días se retira.
 4. **Identidad protegida.** El nombre y los datos personales solo cambian con corrección explícita. Una mención incidental nunca reemplaza la identidad.
 5. **Memoria de fracasos.** El agente registra sus propios errores. Un agente que no anota lo que hizo mal lo repite.
-
-Este diseño está portado de un sistema que ya funciona en producción, no de una idea bonita.
 
 ## La idea detrás de `asistente`
 
