@@ -12,6 +12,7 @@ desktop.ini
 *.png
 *.jpg
 opencode-shots/
+!assets/*.png
 
 # Editores
 .vscode/

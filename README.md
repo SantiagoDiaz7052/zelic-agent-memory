@@ -25,6 +25,8 @@ The usual answer is a vector database, an embedding model, and fifteen MCP tools
 
 This takes the opposite approach: **six Markdown files and a written convention.** You can read every memory. You can edit it. You can delete it. And you can audit why the agent believes what it believes.
 
+If you want the design reasoning instead of the pitch — why agent memory rots, and what each rule defends against — read **[docs/why.md](docs/why.md)**.
+
 ## Demo — real output, not a mockup
 
 Verbatim from the author's machine, 2026-12-04. The agent starts a new session with no conversation history.
@@ -61,6 +63,18 @@ That second one is the part almost nobody ships: **the agent quoting its own pas
 
 Memory systems store facts about the user. Very few store the agent's failures. A system that only remembers what it knows will happily repeat what it got wrong.
 
+### Try it in 20 seconds
+
+No agent required. The linter is what enforces the rules, so you can watch it work:
+
+```powershell
+git clone https://github.com/SantiagoDiaz7052/zelic-agent-memory.git
+cd zelic-agent-memory
+.\demo\demo.ps1
+```
+
+It validates a healthy memory folder, injects three realistic mistakes (an inference with no quote, a fact with no date, a leaked token), and catches all three.
+
 ## What's inside
 
 | Skill | What it solves | Where it runs |
@@ -94,6 +108,21 @@ Every file it touches is backed up first. Running it twice is safe — the secon
 
 Then open `~/.config/opencode/memoria/perfil.md` and fill in who you are. That file is the one that loads on every request.
 
+## Repository layout
+
+```
+skills/memoria/SKILL.md      the protocol the agent reads
+skills/asistente/SKILL.md    Windows desktop control
+templates/                   empty memory files, used by the installer
+examples/memoria/            a filled example, three weeks of use
+tools/memoria-lint.ps1       validates a memory folder
+demo/demo.ps1                shows the linter catching mistakes
+docs/why.md                  design reasoning and failure modes
+install.ps1                  installs and wires everything
+```
+
+The skill text is in Spanish, because that is the language its author works in. An agent reads it fine either way. An English version is welcome as a pull request.
+
 ## How it works
 
 | File | Holds | Cost per request |
@@ -116,6 +145,33 @@ These are what make it memory instead of fan fiction:
 3. **Fossils get retired.** A seed nobody reinforces in 45 days is deleted. Memory that only grows becomes a landfill.
 4. **Identity is protected.** Your name and personal data change only with an explicit correction ("call me X", "stop calling me X"). An incidental mention never overwrites identity.
 5. **Failures are recorded.** The agent logs its own mistakes, with the lesson. This is the one that actually changes behavior.
+
+## The rules are checked, not trusted
+
+A protocol that depends on the agent remembering the protocol is a protocol that decays. So the rules are also a script:
+
+```powershell
+.\tools\memoria-lint.ps1
+```
+
+```
+memoria-lint
+path: ~/.config/opencode/memoria
+
+  [ok]    all six files present
+  [ok]    12 facts, all with dates
+  [ok]    8 inferences, all with state and evidence
+  [ok]    3 memories (cap 30)
+  [ok]    no secrets detected
+
+Memory folder is valid.
+```
+
+It fails on: facts without a date, inferences without a verbatim quote, memories over the cap, files over 150 lines, and anything that looks like a credential.
+
+Run it before a long session, or wire it into a hook. Either way, the rules stop depending on discipline.
+
+To see what a memory folder looks like after a few weeks of real use — including a retired entry and a logged correction — look at [`examples/memoria/`](examples/memoria/).
 
 ## When this is the wrong tool
 

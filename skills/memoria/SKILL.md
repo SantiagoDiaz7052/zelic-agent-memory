@@ -97,6 +97,16 @@ Escribir solo si se cumple **al menos una**:
 6. **Topes.** `recuerdos.md`: 30 entradas. Si un archivo pasa de ~150 líneas, consolidar y anotarlo en `CAMBIOS.md`.
 7. **Retirar, no borrar en silencio.** Todo retiro se documenta en `CAMBIOS.md` con su motivo.
 
+## Verificación mecánica
+
+Las reglas no deben depender de que el agente las recuerde. Si el repo está disponible, después de escribir en la memoria ejecutar:
+
+```powershell
+.\tools\memoria-lint.ps1
+```
+
+Comprueba: hechos con fecha, inferencias con cita textual, tope de recuerdos, tamaño de archivos y ausencia de credenciales. Si falla, corregir antes de terminar la sesión.
+
 ## Al cerrar una sesión
 
 Antes de terminar, preguntarse: *¿qué de lo que pasó hoy cambiaría cómo actúo mañana?* Eso es lo único que se escribe. Si la respuesta es "nada", no se escribe nada — y eso también es correcto.
