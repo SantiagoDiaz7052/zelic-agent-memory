@@ -1,0 +1,19 @@
+# Sistema
+Thumbs.db
+desktop.ini
+
+# Entorno
+.env
+.env.*
+*.key
+*.pem
+
+# Capturas y temporales
+*.png
+*.jpg
+opencode-shots/
+
+# Editores
+.vscode/
+.idea/
+*.swp
